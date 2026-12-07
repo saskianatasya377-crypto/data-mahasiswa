@@ -27,14 +27,14 @@ function getConfig() {
   };
 }
 
-const config = getConfig();
+const config = { ...getConfig(), allowPublicKeyRetrieval: true }; // DIUBAH
 let pool;
 
 // Membuat database (jika belum ada) dan tabel mahasiswa saat aplikasi start.
 async function init() {
   try {
     const conn = await mysql.createConnection({
-      host: config.host, port: config.port, user: config.user, password: config.password,
+      host: config.host, port: config.port, user: config.user, password: config.password, allowPublicKeyRetrieval: true, // DIUBAH
     });
     await conn.query(`CREATE DATABASE IF NOT EXISTS \`${config.database}\``);
     await conn.end();
