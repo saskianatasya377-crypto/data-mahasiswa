@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= judul %> - <%= appName %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wadah sempit">
+    <h1><%= judul %></h1>
+
+    <% if (errors.length) { %>
+      <ul class="error"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
+    <% } %>
+
+    <form method="post" action="<%= action %>" class="formulir">
+      <label>NIM <input type="text" name="nim" maxlength="20" required value="<%= data.nim || '' %>"></label>
+      <label>Nama <input type="text" name="nama" maxlength="100" required value="<%= data.nama || '' %>"></label>
+      <label>Program Studi <input type="text" name="prodi" maxlength="100" required value="<%= data.prodi || '' %>" placeholder="mis. Teknik Informatika"></label>
+      <label>Semester <input type="number" name="semester" min="1" max="14" required value="<%= data.semester || '' %>"></label>
+      <label>Email <input type="email" name="email" maxlength="100" required value="<%= data.email || '' %>"></label>
+      <div class="baris">
+        <button type="submit" class="tombol">Simpan</button>
+        <a class="tombol sekunder" href="/">Batal</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

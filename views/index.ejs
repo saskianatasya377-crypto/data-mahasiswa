@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= appName %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wadah">
+    <header class="kepala">
+      <h1><%= appName %></h1>
+      <a class="tombol" href="/tambah">+ Tambah Mahasiswa</a>
+    </header>
+
+    <% if (pesan) { %><p class="pesan"><%= pesan %></p><% } %>
+
+    <table>
+      <thead>
+        <tr><th>No</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Semester</th><th>Email</th><th>Aksi</th></tr>
+      </thead>
+      <tbody>
+        <% if (!mahasiswa.length) { %>
+          <tr><td colspan="7" class="kosong">Belum ada data mahasiswa</td></tr>
+        <% } %>
+        <% mahasiswa.forEach((m, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><%= m.nim %></td>
+            <td><%= m.nama %></td>
+            <td><%= m.prodi %></td>
+            <td><%= m.semester %></td>
+            <td><%= m.email %></td>
+            <td class="aksi">
+              <a class="tombol kecil" href="/ubah/<%= m.id %>">Ubah</a>
+              <form method="post" action="/hapus/<%= m.id %>" onsubmit="return confirm('Yakin hapus data ini?')">
+                <button type="submit" class="tombol kecil bahaya">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <footer>Versi 1</footer>
+  </main>
+</body>
+</html>
