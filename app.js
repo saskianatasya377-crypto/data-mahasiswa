@@ -35,11 +35,27 @@ function validasi(body) {
   return { data, errors };
 }
 
-// READ: tampilkan semua data
+// READ: tampilkan semua data + CARI berdasarkan NIM (?nim=...)
 app.get('/', async (req, res, next) => {
   try {
-    const [rows] = await db.getPool().query('SELECT * FROM mahasiswa ORDER BY nim');
-    res.render('index', { appName: APP_NAME, mahasiswa: rows, pesan: req.query.pesan });
+    const pool = db.getPool();
+    const cari = (req.query.nim || '').trim();
+
+    let sql = 'SELECT * FROM mahasiswa';
+    const params = [];
+    if (cari) {
+      sql += ' WHERE nim LIKE ?';
+      params.push(`%${cari}%`);
+    }
+    sql += ' ORDER BY nim';
+    const [rows] = await pool.query(sql, params);
+
+    // Statistik untuk kartu ringkasan di atas tabel
+    const [[stat]] = await pool.query(
+      'SELECT COUNT(*) AS total, COUNT(DISTINCT prodi) AS prodi, ROUND(AVG(semester), 1) AS rataSemester FROM mahasiswa'
+    );
+
+    res.render('index', { appName: APP_NAME, mahasiswa: rows, cari, stat, pesan: req.query.pesan });
   } catch (err) { next(err); }
 });
 
@@ -104,7 +120,7 @@ app.post('/hapus/:id', async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// Health check (bisa dipakai Railway untuk cek aplikasi hidup)
+// Health check
 app.get('/health', async (req, res) => {
   try {
     await db.getPool().query('SELECT 1');
