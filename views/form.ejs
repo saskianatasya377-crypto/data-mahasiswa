@@ -4,27 +4,65 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= judul %> - <%= appName %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <nav class="navbar">
+    <div class="navbar-isi">
+      <a href="/" class="brand">
+        <span class="brand-logo">🎓</span>
+        <span><%= appName %></span>
+      </a>
+    </div>
+  </nav>
+
   <main class="wadah sempit">
-    <h1><%= judul %></h1>
+    <a href="/" class="kembali">← Kembali ke daftar</a>
 
-    <% if (errors.length) { %>
-      <ul class="error"><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
-    <% } %>
+    <section class="kartu">
+      <h1 class="judul-form"><%= judul %></h1>
+      <p class="sub-form">Lengkapi semua kolom di bawah ini.</p>
 
-    <form method="post" action="<%= action %>" class="formulir">
-      <label>NIM <input type="text" name="nim" maxlength="20" required value="<%= data.nim || '' %>"></label>
-      <label>Nama <input type="text" name="nama" maxlength="100" required value="<%= data.nama || '' %>"></label>
-      <label>Program Studi <input type="text" name="prodi" maxlength="100" required value="<%= data.prodi || '' %>" placeholder="mis. Teknik Informatika"></label>
-      <label>Semester <input type="number" name="semester" min="1" max="14" required value="<%= data.semester || '' %>"></label>
-      <label>Email <input type="email" name="email" maxlength="100" required value="<%= data.email || '' %>"></label>
-      <div class="baris">
-        <button type="submit" class="tombol">Simpan</button>
-        <a class="tombol sekunder" href="/">Batal</a>
-      </div>
-    </form>
+      <% if (errors.length) { %>
+        <div class="error">
+          <strong>Periksa kembali:</strong>
+          <ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
+        </div>
+      <% } %>
+
+      <form method="post" action="<%= action %>" class="formulir">
+        <div class="grid-2">
+          <label>NIM
+            <input type="text" name="nim" maxlength="20" required value="<%= data.nim || '' %>" placeholder="mis. 2023010001">
+          </label>
+          <label>Semester
+            <input type="number" name="semester" min="1" max="14" required value="<%= data.semester || '' %>" placeholder="1 - 14">
+          </label>
+        </div>
+        <label>Nama Lengkap
+          <input type="text" name="nama" maxlength="100" required value="<%= data.nama || '' %>" placeholder="mis. Putri Lestari">
+        </label>
+        <label>Program Studi
+          <input type="text" name="prodi" maxlength="100" required value="<%= data.prodi || '' %>" placeholder="mis. Teknik Informatika" list="daftar-prodi">
+          <datalist id="daftar-prodi">
+            <option value="Teknik Informatika">
+            <option value="Sistem Informasi">
+            <option value="Bisnis Digital">
+            <option value="Desain Komunikasi Visual">
+            <option value="Kewirausahaan">
+          </datalist>
+        </label>
+        <label>Email
+          <input type="email" name="email" maxlength="100" required value="<%= data.email || '' %>" placeholder="nama@email.com">
+        </label>
+        <div class="baris">
+          <button type="submit" class="tombol">💾 Simpan</button>
+          <a class="tombol tombol-abu" href="/">Batal</a>
+        </div>
+      </form>
+    </section>
   </main>
 </body>
 </html>

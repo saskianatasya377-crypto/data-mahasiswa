@@ -4,44 +4,107 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= appName %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <nav class="navbar">
+    <div class="navbar-isi">
+      <a href="/" class="brand">
+        <span class="brand-logo">🎓</span>
+        <span><%= appName %></span>
+      </a>
+      <a class="tombol tombol-emas" href="/tambah">+ Tambah Mahasiswa</a>
+    </div>
+  </nav>
+
   <main class="wadah">
-    <header class="kepala">
-      <h1><%= appName %></h1>
-      <a class="tombol" href="/tambah">+ Tambah Mahasiswa</a>
-    </header>
+    <section class="hero">
+      <h1>Daftar Mahasiswa</h1>
+      <p>Kelola data mahasiswa: tambah, ubah, hapus, dan cari berdasarkan NIM.</p>
+    </section>
 
-    <% if (pesan) { %><p class="pesan"><%= pesan %></p><% } %>
+    <% if (pesan) { %>
+      <div class="notif" id="notif">✅ <%= pesan %></div>
+    <% } %>
 
-    <table>
-      <thead>
-        <tr><th>No</th><th>NIM</th><th>Nama</th><th>Program Studi</th><th>Semester</th><th>Email</th><th>Aksi</th></tr>
-      </thead>
-      <tbody>
-        <% if (!mahasiswa.length) { %>
-          <tr><td colspan="7" class="kosong">Belum ada data mahasiswa</td></tr>
-        <% } %>
-        <% mahasiswa.forEach((m, i) => { %>
-          <tr>
-            <td><%= i + 1 %></td>
-            <td><%= m.nim %></td>
-            <td><%= m.nama %></td>
-            <td><%= m.prodi %></td>
-            <td><%= m.semester %></td>
-            <td><%= m.email %></td>
-            <td class="aksi">
-              <a class="tombol kecil" href="/ubah/<%= m.id %>">Ubah</a>
-              <form method="post" action="/hapus/<%= m.id %>" onsubmit="return confirm('Yakin hapus data ini?')">
-                <button type="submit" class="tombol kecil bahaya">Hapus</button>
-              </form>
-            </td>
-          </tr>
-        <% }) %>
-      </tbody>
-    </table>
-    <footer>Versi 1</footer>
+    <section class="statistik">
+      <div class="kartu-stat">
+        <span class="stat-ikon biru">👥</span>
+        <div><p class="stat-angka"><%= stat.total %></p><p class="stat-label">Total Mahasiswa</p></div>
+      </div>
+      <div class="kartu-stat">
+        <span class="stat-ikon emas">📚</span>
+        <div><p class="stat-angka"><%= stat.prodi %></p><p class="stat-label">Program Studi</p></div>
+      </div>
+      <div class="kartu-stat">
+        <span class="stat-ikon hijau">📈</span>
+        <div><p class="stat-angka"><%= stat.rataSemester || 0 %></p><p class="stat-label">Rata-rata Semester</p></div>
+      </div>
+    </section>
+
+    <section class="kartu">
+      <form class="cari" method="get" action="/">
+        <div class="cari-input">
+          <span class="cari-ikon">🔍</span>
+          <input type="text" name="nim" placeholder="Cari berdasarkan NIM..." value="<%= cari %>" autocomplete="off">
+        </div>
+        <button type="submit" class="tombol">Cari</button>
+        <% if (cari) { %><a class="tombol tombol-abu" href="/">Reset</a><% } %>
+      </form>
+
+      <% if (cari) { %>
+        <p class="info-cari">Hasil pencarian NIM <strong>"<%= cari %>"</strong>: <%= mahasiswa.length %> data ditemukan</p>
+      <% } %>
+
+      <div class="tabel-wadah">
+        <table>
+          <thead>
+            <tr><th>No</th><th>Mahasiswa</th><th>NIM</th><th>Program Studi</th><th>Semester</th><th>Email</th><th class="kanan">Aksi</th></tr>
+          </thead>
+          <tbody>
+            <% if (!mahasiswa.length) { %>
+              <tr><td colspan="7" class="kosong">
+                <div class="kosong-ikon"><%= cari ? '🔎' : '📭' %></div>
+                <%= cari ? 'NIM "' + cari + '" tidak ditemukan' : 'Belum ada data mahasiswa. Klik "Tambah Mahasiswa" untuk mulai.' %>
+              </td></tr>
+            <% } %>
+            <% mahasiswa.forEach((m, i) => { %>
+              <tr>
+                <td data-label="No"><%= i + 1 %></td>
+                <td data-label="Mahasiswa">
+                  <div class="profil">
+                    <span class="avatar"><%= m.nama.split(' ').map(k => k[0]).join('').slice(0, 2).toUpperCase() %></span>
+                    <span class="nama"><%= m.nama %></span>
+                  </div>
+                </td>
+                <td data-label="NIM"><span class="nim"><%= m.nim %></span></td>
+                <td data-label="Program Studi"><span class="chip"><%= m.prodi %></span></td>
+                <td data-label="Semester"><span class="badge">Smt <%= m.semester %></span></td>
+                <td data-label="Email"><a class="email" href="mailto:<%= m.email %>"><%= m.email %></a></td>
+                <td data-label="Aksi" class="kanan">
+                  <div class="aksi">
+                    <a class="tombol kecil tombol-garis" href="/ubah/<%= m.id %>">✏️ Ubah</a>
+                    <form method="post" action="/hapus/<%= m.id %>" onsubmit="return confirm('Yakin hapus data ini?')">
+                      <button type="submit" class="tombol kecil tombol-merah">🗑️ Hapus</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>&copy; <%= new Date().getFullYear() %> <%= appName %> &middot; Node.js + Express + MySQL</footer>
   </main>
+
+  <script>
+    // Notifikasi hilang otomatis setelah 3 detik
+    const notif = document.getElementById('notif');
+    if (notif) setTimeout(() => notif.classList.add('hilang'), 3000);
+  </script>
 </body>
 </html>
